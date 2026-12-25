@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>찰나 CHALNA - 시간을 늦추고, 보고, 벤다</title>
+  <meta name="description" content="눈을 잃은 호위무사가 기척으로 세상을 읽는다. 감속 검술 VR 액션 게임, 찰나.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="찰나 CHALNA">
+  <meta property="og:description" content="시간을 늦추고, 보고, 벤다. 수묵 담채 감속 검술 액션.">
+  <meta property="og:image" content="assets/img/chalna.jpg">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top">찰나</a>
+    <nav>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#combat">전투</a></li>
+        <li><a href="#videos">플레이 영상</a></li>
+        <li><a href="#sense">기척 화면</a></li>
+        <li><a href="#journey">여정</a></li>
+        <li><a href="#controls">조작</a></li>
+        <li><a href="#info">정보</a></li>
+      </ul>
+    </nav>
+    <button class="nav__toggle" id="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero__bg" src="assets/img/chalna.jpg" alt="">
+      <div class="hero__shade"></div>
+      <div class="container hero__inner">
+        <p class="eyebrow">감속 검술 VR 액션 · PC 플레이 지원</p>
+        <h1>찰나<small>CHALNA</small></h1>
+        <p class="hero__catch">시간을 늦추고, 보고, 벤다.</p>
+        <p class="hero__sub">스승이 자객에게 쓰러지던 날, 젊은 호위무사는 눈을 다쳤습니다. 보이지 않는 세상을 기척으로 읽으며 그 자객을 쫓습니다.</p>
+        <div class="cta">
+          <a class="btn btn--primary" href="#videos">플레이 영상 보기</a>
+          <a class="btn" href="#combat">전투 방식</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="combat">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">COMBAT</p>
+          <h2>빠르게 흔드는 것보다, 언제 벨 것인가</h2>
+          <p class="lead">버튼을 누르는 동안 세상이 5분의 1로 느려집니다. 감속은 찰나 게이지를 쓰므로 언제 늦추고 누구를 벨지가 곧 실력입니다.</p>
+        </header>
+        <ol class="flow" id="flow"></ol>
+        <div class="grid grid--3" id="rules"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="videos">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">GAMEPLAY</p>
+          <h2>플레이 영상</h2>
+          <p class="lead">소리를 켜면 칼 소리와 환경음을 함께 들을 수 있습니다.</p>
+        </header>
+        <div class="player reveal">
+          <video id="player-video" controls muted playsinline preload="none"></video>
+          <div class="player__tabs" id="player-tabs" role="tablist" aria-label="영상 선택"></div>
+          <p class="player__caption" id="player-caption" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sense">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">SENSE</p>
+          <h2>보는 대신, 느낍니다</h2>
+          <p class="lead">건물은 먹선만 남고, 사람과 무기는 빛나는 윤곽으로 떠오릅니다. 막대를 좌우로 움직여 같은 장소의 색 화면과 기척 화면을 비교해 보세요.</p>
+        </header>
+        <figure class="compare reveal" id="compare">
+          <img src="assets/img/sense.jpg" alt="기척 화면: 어둠 속에 건물과 나무의 윤곽선만 보인다">
+          <img class="compare__top" src="assets/img/color.jpg" alt="색 화면: 같은 장소의 전통 건축과 마당">
+          <input type="range" min="0" max="100" value="50" aria-label="색 화면과 기척 화면 비교">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="journey">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">JOURNEY</p>
+          <h2>고을을 지나, 옛 사당으로</h2>
+          <p class="lead">나라가 기울고 새 왕조가 들어서려는 가상의 혼란기. 국가유산청이 공개한 전통 건축 3D 모델로 지은 무대입니다.</p>
+        </header>
+        <div class="grid grid--3" id="stages"></div>
+        <div class="enemies reveal">
+          <h3>맞서는 적</h3>
+          <ul id="enemies"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">SCENES</p>
+          <h2>장면</h2>
+        </header>
+        <div class="gallery" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="controls">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">CONTROLS</p>
+          <h2>손에 쥔 칼, 또는 마우스</h2>
+        </header>
+        <div class="switch" id="control-switch" role="group" aria-label="조작 방식"></div>
+        <div class="table-wrap reveal"><table class="table" id="control-table"></table></div>
+      </div>
+    </section>
+
+    <section class="section" id="info">
+      <div class="container split">
+        <div class="reveal">
+          <p class="eyebrow">GAME INFO</p>
+          <h2>게임 정보</h2>
+          <dl class="spec" id="spec"></dl>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">CREDITS</p>
+          <h2>에셋 출처</h2>
+          <ul class="credits" id="credit-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><strong>찰나</strong><p>가상·증강현실 수업 프로젝트 · Unity 2022.3 · OpenXR</p></div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
